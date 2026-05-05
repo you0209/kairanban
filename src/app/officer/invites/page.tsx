@@ -1,6 +1,7 @@
 import { requireOfficer } from "@/lib/user";
 import { getAdminClient } from "@/lib/supabase";
 import InviteList from "./_components/InviteList";
+import Link from "next/link";
 
 export default async function InvitesPage() {
   await requireOfficer();
@@ -13,7 +14,10 @@ export default async function InvitesPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold text-gray-800 mb-6">招待コード管理</h1>
+      <div className="flex items-center gap-3 mb-6">
+        <Link href="/" className="text-gray-400 hover:text-gray-600 text-sm">← 戻る</Link>
+        <h1 className="text-xl font-bold text-gray-800">招待コード管理</h1>
+      </div>
       <InviteList invites={invites ?? []} />
     </div>
   );
